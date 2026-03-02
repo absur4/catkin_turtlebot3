@@ -1,0 +1,120 @@
+<launch>
+
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+         <arg name="world_name" value="$(find wpr_simulation)/worlds/robocup_home.world"/>  
+         <arg name="paused" value="false"/>  
+         <arg name="use_sim_time" value="true"/>  
+         <arg name="gui" value="true"/>  
+         <arg name="recording" value="false"/>  
+         <arg name="debug" value="false"/>  
+    </include>
+
+     <node name="bed" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/bed.model -x 5.0 -y -3.9 -z 0 -Y 3.14159 -urdf -model bed" />  
+     <node name="sofa" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/sofa.model -x -1.0 -y -3.9 -z 0 -Y 1.57 -urdf -model sofa" /> 
+     <node name="tea_table" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/tea_table.model -x -2.1 -y -2.2 -z 0 -Y 1.57 -urdf -model tea_table" />  
+     <node name="bookshelft" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/bookshelft.model -x 2.0 -y -0.55 -z 0 -Y -1.57 -urdf -model bookshelft" />  
+     <node name="kitchen_table" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/table.model -x -3.5 -y 3.7 -z 0 -Y 1.57 -urdf -model kitchen_table" />  
+     <node name="cupboard_0" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/cupboard.model -x -2.0 -y 0.7 -z 0 -Y 1.57 -urdf -model cupboard_0" />  
+     <node name="cupboard_1" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/cupboard.model -x -1.3 -y 3.7 -z 0 -Y -1.57 -urdf -model cupboard_1" />  
+     <node name="dinning_table_0" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/table.model -x 1.5 -y 1.5 -z 0 -Y 1.57 -urdf -model dinning_table_0" />  
+     <node name="dinning_table_1" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/table.model -x 1.5 -y 2.0 -z 0 -Y 1.57 -urdf -model dinning_table_1" />  
+     <node name="dinning_table_2" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/table.model -x 2.7 -y 1.5 -z 0 -Y 1.57 -urdf -model dinning_table_2" />  
+     <node name="dinning_table_3" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/table.model -x 2.7 -y 2.0 -z 0 -Y 1.57 -urdf -model dinning_table_3" />  
+     <node name="chair_0" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/chair.model -x 1.5 -y 1.2 -z 0 -Y 1.57 -urdf -model chair_0" />  
+     <node name="chair_1" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/chair.model -x 1.5 -y 2.3 -z 0 -Y -1.57 -urdf -model chair_1" />  
+     <node name="chair_2" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/chair.model -x 2.7 -y 1.2 -z 0 -Y 1.57 -urdf -model chair_2" />  
+     <node name="chair_3" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/chair.model -x 2.7 -y 2.3 -z 0 -Y -1.57 -urdf -model chair_3" />
+
+
+<!--      <node name="spawn_ambulance" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/ambulance/model.sdf -sdf -model ambulance_v2 -x 10.0 -y 0.0 -z 0" />
+
+<node name="spawn_apartment" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/apartment/model.sdf -sdf -model apartment_v2 -x 20.0 -y 0.0 -z 0" />
+
+<node name="spawn_arm_part" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/arm_part/model.sdf -sdf -model arm_part_v2 -x 30.0 -y 0.0 -z 0" />
+
+<node name="spawn_apollo15_landing_site" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/apollo15_landing_site_1000x1000/model.sdf -sdf -model apollo15_v2 -x 40.0 -y 0.0 -z 0" />
+
+<node name="spawn_arrow_red" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/arrow_red/model.sdf -sdf -model arrow_red_v2 -x 50.0 -y 0.0 -z 0" />
+
+<node name="spawn_asphalt_plane" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/asphalt_plane/model.sdf -sdf -model asphalt_plane_v2 -x 60.0 -y 0.0 -z 0" /> -->
+
+<node name="spawn_beer" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/beer/model.sdf -sdf -model beer_v2 -x 1.1 -y 0.0 -z 0" />
+<node name="spawn_coke_can" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/coke_can/model.sdf -sdf -model coke_can_v2 -x -10.0 -y 0.0 -z 0" />
+<!-- <node name="spawn_bookshelf" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/bookshelf/model.sdf -sdf -model bookshelf_v2 -x 80.0 -y 0.0 -z 0" />
+
+<node name="spawn_bowl" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/bowl/model.sdf -sdf -model bowl_v2 -x 90.0 -y 0.0 -z 0" />
+
+<node name="spawn_bus" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/bus/model.sdf -sdf -model bus_v2 -x 100.0 -y 0.0 -z 0" />
+
+<node name="spawn_cafe_table" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/cafe_table/model.sdf -sdf -model cafe_table_v2 -x 110.0 -y 0.0 -z 0" />
+
+<node name="spawn_cardboard_box" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/cardboard_box/model.sdf -sdf -model cardboard_box_v2 -x 120.0 -y 0.0 -z 0" /> -->
+
+
+<!-- <node name="spawn_dumpster" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/dumpster/model.sdf -sdf -model dumpster_v2 -x 140.0 -y 0.0 -z 0" />
+
+<node name="spawn_fire_hydrant" pkg="gazebo_ros" type="spawn_model" 
+      args="-file /home/songfei/.gazebo/models/gazebo_models/fire_hydrant/model.sdf -sdf -model fire_hydrant_v2 -x 150.0 -y 0.0 -z 0" /> -->
+
+<!--      <include file="$(find tracer_gazebo_sim)/launch/spawn_tracer_v1.launch"></include> 
+
+     <include file="$(find tracer_base)/launch/tracer_base_sim.launch" />  
+     <include file="$(find piper_gazebo)/launch/piper_with_gripper/piper_gazebo_controller.launch" />
+
+
+     <node name="rviz" pkg="rviz" type="rviz" args="-d $(find tracer_description)/rviz/navigation.rviz" />  -->
+     <!-- <node name="spawn_gear_part" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/gear_part/model.sdf -sdf -model gear_part_v2 -x 10.0 -y 0.0 -z 0" />
+
+<node name="spawn_grey_tote" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/grey_tote/model.sdf -sdf -model grey_tote_v2 -x 20.0 -y 0.0 -z 0" />
+
+<node name="spawn_grey_wall" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/grey_wall/model.sdf -sdf -model grey_wall_v2 -x 30.0 -y 0.0 -z 0" />
+
+<node name="spawn_grocery_store" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/grocery_store/model.sdf -sdf -model grocery_store_v2 -x 80.0 -y 0.0 -z 0" />
+ -->
+<!-- <node name="spawn_ground_plane" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/ground_plane/model.sdf -sdf -model ground_plane_v2 -x 90.0 -y 0.0 -z 0" />
+ -->
+<!-- <node name="spawn_hammer" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/hammer/model.sdf -sdf -model hammer_v2 -x 140.0 -y 0.0 -z 0" />
+
+<node name="spawn_hatchback" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/hatchback/model.sdf -sdf -model hatchback_v2 -x 150.0 -y 0.0 -z 0" />
+
+<node name="spawn_hatchback_blue" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/hatchback_blue/model.sdf -sdf -model hatchback_blue_v2 -x 160.0 -y 0.0 -z 0" />
+
+<node name="spawn_hatchback_red" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/hatchback_red/model.sdf -sdf -model hatchback_red_v2 -x 170.0 -y 0.0 -z 0" />
+
+<node name="spawn_hinged_door" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/hinged_door/model.sdf -sdf -model hinged_door_v2 -x 180.0 -y 0.0 -z 0" />
+
+<node name="spawn_hokuyo" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/hokuyo/model.sdf -sdf -model hokuyo_v2 -x 230.0 -y 0.0 -z 0" />-->
+<!-- 
+<node name="spawn_hoop_red" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/hoop_red/model.sdf -sdf -model hoop_red_v2 -x 240.0 -y 0.0 -z 0" />
+
+<node name="spawn_house_1" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/house_1/model.sdf -sdf -model house_1_v2 -x 250.0 -y 0.0 -z 0" />
+
+<node name="spawn_house_2" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/house_2/model.sdf -sdf -model house_2_v2 -x 300.0 -y 0.0 -z 0" />
+
+<node name="spawn_house_3" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/house_3/model.sdf -sdf -model house_3_v2 -x 350.0 -y 0.0 -z 0" />
+
+<node name="spawn_husky" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/husky/model.sdf -sdf -model husky_v2 -x 400.0 -y 0.0 -z 0" />
+
+<node name="spawn_intel_realsense_r200" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/intel_realsense_r200/model.sdf -sdf -model intel_realsense_r200_v2 -x 410.0 -y 0.0 -z 0" />
+
+<node name="spawn_iris_with_standoffs_demo" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/iris_with_standoffs_demo/model.sdf -sdf -model iris_with_standoffs_demo_v2 -x 420.0 -y 0.0 -z 0" />
+
+<node name="spawn_iss_half" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/iss_half/model.sdf -sdf -model iss_half_v2 -x 430.0 -y 0.0 -z 0" />
+
+<node name="spawn_jersey_barrier" pkg="gazebo_ros" type="spawn_model" args="-file /home/songfei/.gazebo/models/gazebo_models/jersey_barrier/model.sdf -sdf -model jersey_barrier_v2 -x 440.0 -y 0.0 -z 0" /> -->
+ 
+</launch>

@@ -1,0 +1,34 @@
+<launch>
+
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        [cite_start]<arg name="world_name" value="$(find wpr_simulation)/worlds/robocup_home.world"/> [cite: 3]
+        [cite_start]<arg name="paused" value="false"/> [cite: 3]
+        [cite_start]<arg name="use_sim_time" value="true"/> [cite: 3]
+        [cite_start]<arg name="gui" value="true"/> [cite: 3]
+        [cite_start]<arg name="recording" value="false"/> [cite: 3]
+        [cite_start]<arg name="debug" value="false"/> [cite: 3]
+    </include>
+
+    [cite_start]<node name="bed" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/bed.model -x 5.0 -y -3.9 -z 0 -Y 3.14159 -urdf -model bed" /> [cite: 3]
+    [cite_start]<node name="sofa" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/sofa.model -x -1.0 -y -3.9 -z 0 -Y 1.57 -urdf -model sofa" /> [cite: 3, 4]
+    [cite_start]<node name="tea_table" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/tea_table.model -x -2.1 -y -2.2 -z 0 -Y 1.57 -urdf -model tea_table" /> [cite: 4]
+    [cite_start]<node name="bookshelft" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/bookshelft.model -x 2.0 -y -0.55 -z 0 -Y -1.57 -urdf -model bookshelft" /> [cite: 4]
+    [cite_start]<node name="kitchen_table" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/table.model -x -3.5 -y 3.7 -z 0 -Y 1.57 -urdf -model kitchen_table" /> [cite: 4]
+    [cite_start]<node name="cupboard_0" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/cupboard.model -x -2.0 -y 0.7 -z 0 -Y 1.57 -urdf -model cupboard_0" /> [cite: 4]
+    [cite_start]<node name="cupboard_1" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/cupboard.model -x -1.3 -y 3.7 -z 0 -Y -1.57 -urdf -model cupboard_1" /> [cite: 4, 5]
+    [cite_start]<node name="dinning_table_0" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/table.model -x 1.5 -y 1.5 -z 0 -Y 1.57 -urdf -model dinning_table_0" /> [cite: 5]
+    [cite_start]<node name="dinning_table_1" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/table.model -x 1.5 -y 2.0 -z 0 -Y 1.57 -urdf -model dinning_table_1" /> [cite: 5]
+    [cite_start]<node name="dinning_table_2" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/table.model -x 2.7 -y 1.5 -z 0 -Y 1.57 -urdf -model dinning_table_2" /> [cite: 5]
+    [cite_start]<node name="dinning_table_3" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/table.model -x 2.7 -y 2.0 -z 0 -Y 1.57 -urdf -model dinning_table_3" /> [cite: 5]
+    [cite_start]<node name="chair_0" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/chair.model -x 1.5 -y 1.2 -z 0 -Y 1.57 -urdf -model chair_0" /> [cite: 5, 6]
+    [cite_start]<node name="chair_1" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/chair.model -x 1.5 -y 2.3 -z 0 -Y -1.57 -urdf -model chair_1" /> [cite: 6]
+    [cite_start]<node name="chair_2" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/chair.model -x 2.7 -y 1.2 -z 0 -Y 1.57 -urdf -model chair_2" /> [cite: 6]
+    [cite_start]<node name="chair_3" pkg="gazebo_ros" type="spawn_model" args="-file $(find wpr_simulation)/models/chair.model -x 2.7 -y 2.3 -z 0 -Y -1.57 -urdf -model chair_3" /> [cite: 6]
+
+    [cite_start]<include file="$(find tracer_gazebo_sim)/launch/spawn_tracer_v1.launch"></include> [cite: 8]
+
+    [cite_start]<include file="$(find tracer_base)/launch/tracer_base_sim.launch" /> [cite: 1]
+
+    [cite_start]<node name="rviz" pkg="rviz" type="rviz" args="-d $(find tracer_description)/rviz/navigation.rviz" /> [cite: 8, 9]
+
+</launch>

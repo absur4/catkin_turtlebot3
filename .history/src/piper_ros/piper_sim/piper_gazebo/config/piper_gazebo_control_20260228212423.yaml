@@ -1,0 +1,55 @@
+# 发布关节状态（让 RViz 知道机械臂当前在 Gazebo 里的真实姿态）
+joint_state_controller:
+  type: joint_state_controller/JointStateController
+  publish_rate: 50
+
+# ---------------------------------------------------------
+# 机械臂轨迹控制器 (负责对接 MoveIt 的臂部规划)
+# ---------------------------------------------------------
+arm_controller:
+  type: position_controllers/JointTrajectoryController
+  joints:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+  # 约束参数：告诉控制器允许的误差范围
+  constraints:
+    goal_time: 0.6
+    stopped_velocity_tolerance: 0.05
+    joint1: {trajectory: 0.1, goal: 0.1}
+    joint2: {trajectory: 0.1, goal: 0.1}
+    joint3: {trajectory: 0.1, goal: 0.1}
+    joint4: {trajectory: 0.1, goal: 0.1}
+    joint5: {trajectory: 0.1, goal: 0.1}
+    joint6: {trajectory: 0.1, goal: 0.1}
+
+# ---------------------------------------------------------
+# 夹爪轨迹控制器 (负责对接 MoveIt 的夹爪规划)
+# ---------------------------------------------------------
+gripper_controller:
+  type: position_controllers/JointTrajectoryController
+  joints:
+    - joint7
+    - joint8
+  constraints:
+    goal_time: 0.6
+    stopped_velocity_tolerance: 0.05
+    joint7: {trajectory: 0.1, goal: 0.1}
+    joint8: {trajectory: 0.1, goal: 0.1}
+
+# ---------------------------------------------------------
+# Gazebo 底层 PID 参数 (基于你之前的测试参数调小了以防止抽搐)
+# ---------------------------------------------------------
+gazebo_ros_control:
+  pid_gains:
+    joint1: {p: 100.0, i: 0.01, d: 5.0}
+    joint2: {p: 100.0, i: 0.01, d: 5.0}
+    joint3: {p: 100.0, i: 0.01, d: 5.0}
+    joint4: {p: 100.0, i: 0.01, d: 5.0}
+    joint5: {p: 100.0, i: 0.01, d: 5.0}
+    joint6: {p: 100.0, i: 0.01, d: 5.0}
+    joint7: {p: 100.0, i: 0.01, d: 1.0}
+    joint8: {p: 100.0, i: 0.01, d: 1.0}

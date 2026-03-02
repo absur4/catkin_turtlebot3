@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 声明xacro命名空间，核心是让文件支持xacro语法 -->
+<robot name="piper_camera" xmlns:xacro="http://wiki.ros.org/xacro">
+
+    <!-- 定义可复用的xacro宏，包裹原有URDF内容 -->
+    <!-- params可以自定义参数（比如parent_link/xyz/rpy），方便后续灵活调用 -->
+    <xacro:macro name="piper_camera" params="parent_link:='base_link' xyz:='0 0 0' rpy:='0 0 0'">
+
+        <!-- ============================================== -->
+        <!-- 以下粘贴你原有piper_description_v100_camera.urdf的全部内容 -->
+        <!-- 注意：若原有URDF中有joint的parent_link固定值，可替换为${parent_link}实现参数化 -->
+        <!-- ============================================== -->
+
+        <!-- 示例（你需替换为自己的URDF内容）： -->
+        <!-- 相机连杆 -->
+        <!-- <link name="piper_camera_link">
+            <visual>
+                <geometry>
+                    <box size="0.05 0.05 0.05" /> 
+                    <!-- 相机可视化尺寸 -->
+                </geometry>
+                <material name="blue">
+                    <color rgba="0 0 1 1" /> <!-- 蓝色 -->
+                </material>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="0.05 0.05 0.05" />
+                </geometry>
+            </collision>
+            <inertial>
+                <mass value="0.1" />
+                <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001" />
+            </inertial>
+        </link>
+
+        <!-- 相机关节（parent_link使用参数化，方便后续修改） -->
+        <joint name="piper_camera_joint" type="fixed">
+            <parent link="${parent_link}" /> <!-- 使用宏参数，替代固定值 -->
+            <child link="piper_camera_link" />
+            <origin xyz="${xyz}" rpy="${rpy}" /> <!-- 位置姿态参数化 -->
+        </joint> -->
+
+        <!-- ============================================== -->
+        <!-- 原有URDF内容结束 -->
+        <!-- ============================================== -->
+
+    </xacro:macro>
+
+</robot>

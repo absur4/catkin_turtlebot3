@@ -1,0 +1,9 @@
+# ROS编译目录
+build/
+devel/
+install/
+# VS Code配置
+.vscode/
+# 临时文件
+*.swp
+*.tmp

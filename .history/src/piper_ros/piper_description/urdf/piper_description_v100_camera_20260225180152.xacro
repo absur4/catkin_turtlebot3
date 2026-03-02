@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<robot name="piper_robot" xmlns:xacro="http://wiki.ros.org/xacro">
+
+    <!-- 核心：用xacro的command功能，先解析URDF并嵌入到xacro中 -->
+    <xacro:property name="camera_urdf" command="cat '$(find piper_description)/urdf/piper_description_v100_camera.urdf'" />
+    <xacro:eval expr="camera_urdf" />
+
+    <!-- 其他组件 -->
+    <!-- ... -->
+
+</robot>
